@@ -1,0 +1,21 @@
+<div>
+  <h2>Categories</h2>
+  <input [(ngModel)]="newCategory" placeholder="New Category" />
+  <button (click)="addCategory()">Add</button>
+
+  <table border="1">
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Actions</th>
+    </tr>
+    <tr *ngFor="let c of categories">
+      <td>{{ c.id }}</td>
+      <td><input [(ngModel)]="c.name" /></td>
+      <td>
+        <button (click)="updateCategory(c)">Update</button>
+        <button (click)="deleteCategory(c.id)">Delete</button>
+      </td>
+    </tr>
+  </table>
+</div>
